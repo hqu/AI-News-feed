@@ -18,6 +18,8 @@ ARCHIVE_HOSTS = {"gaiinsights.substack.com","natesnewsletter.substack.com","www.
 BROAD_NAMES = {"The New Stack","Official Microsoft Blog","Bain & Company","Cybersecurity Dive","Joseph Smarr","Product Talk","Apollo (The Daily Spark)","Overdeck Family Foundation","Data & Society","Charter","Harvard Business Review","The New York Times"}
 AI_TOPIC = re.compile(r'\b(ai|artificial intelligence|machine learning|llms?|agents?|automation|claude|chatgpt|copilot|data visualization|language models?)\b',re.I)
 def prompt(t):
+    if re.search(r'\b(ai|artificial intelligence|hyperscalers?|data[ -]?cent(?:er|re)s?)\b',t,re.I) and re.search(r'\b(capex|capital spend(?:ing)?|capital expenditures?|invest(?:ments?|ing|ors?)|fund(?:ing|s)?|financ(?:e|ing)|build[ -]?outs?|market concentration|concentration problem|private credit|issuance|infrastructure)\b',t,re.I):
+        return ['Investment & Infrastructure','Compare two measures of AI investment and explain which parts of the buildout each one misses.']
     for pat,l,p in [
         ('agent|bot|automat','Agents','Sketch an agent workflow for this case. Which decision needs human approval and what should be logged?'),
         ('bias|risk|privacy|labor|work|job|safety','Ethics','Who might be missing from the data? Show how that omission could change the policy conclusion.'),

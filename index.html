@@ -82,7 +82,8 @@ function exportSaved(){
 $('downloadSources').addEventListener('click',exportSources);
 $('exportSaved').addEventListener('click',exportSaved);
 for(let name of new Set(activeSources.map(([source])=>source[0])))$('pub').add(new Option(name,name))
-$('directory').innerHTML=activeSources.map(([[name,c,t,u],i])=>'<section><a target=_blank rel=noopener href="'+u+'">'+esc(name)+' ↗</a><small>'+esc(t)+'</small><small>'+rows.filter(r=>r[0]==i).length+' items · '+esc(checks[i]||'Starter selection')+'</small></section>').join('')
+const directorySources=activeSources.slice().sort(([a],[b])=>a[0].localeCompare(b[0],'en',{sensitivity:'base'})||a[2].localeCompare(b[2],'en',{sensitivity:'base'}));
+$('directory').innerHTML=directorySources.map(([[name,c,t,u],i])=>'<section><a target=_blank rel=noopener href="'+u+'">'+esc(name)+' ↗</a><small>'+esc(t)+'</small><small>'+rows.filter(r=>r[0]==i).length+' items · '+esc(checks[i]||'Starter selection')+'</small></section>').join('')
 const PAGE_SIZE=20;
 let visibleLimit=PAGE_SIZE, displayed=0, matches=[];
 function matchedRows(){

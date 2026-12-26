@@ -136,7 +136,7 @@ function updatePageStatus(){
   exportButton.hidden=!only;
   exportButton.disabled=!savedArticleRows().length;
   exportButton.title=exportButton.disabled?'Bookmark an article to enable export':'Download all saved articles, including those hidden by filters';
-  $('count').textContent='Showing '+displayed+' of '+matches.length+' articles · newest first';
+  $('count').textContent='Showing '+displayed+' of '+matches.length+' articles';
   $('loadMore').hidden=displayed>=matches.length;
   $('feedProgress').textContent=displayed ? (displayed===matches.length ? 'You’re all caught up.' : displayed+' of '+matches.length+' articles shown.') : '';
 }

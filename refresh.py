@@ -65,6 +65,7 @@ async def run():
         browser=await pw.chromium.launch()
         sem=asyncio.Semaphore(3)
         async def check(i):
+            if data['sources'][i][3] in data.get('inactiveSources', []):return 'Archived'
             async with sem:
                 result=await collect(browser,i)
                 print(data['sources'][i][0],result,flush=True)
